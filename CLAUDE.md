@@ -4,18 +4,22 @@ This document provides context for Claude Code sessions working on the Time Zone
 
 ## Project Overview
 
-A static web application displaying synchronized clocks across 11 time zones. Built with vanilla HTML/CSS/JavaScript, deployed to S3 with CloudFront CDN.
+A static web application displaying synchronized clocks across 19 time zones. Built with vanilla HTML/CSS/JavaScript, deployed to S3 with CloudFront CDN.
 
 **Live URL**: http://clock.360balancedliving.com
 
 ## Key Features
 
-- 11 synchronized time zones (Hawaii, Alaska, US Pacific, Arizona, US Mountain, US Central, US Eastern, UK, Philippines, New Zealand, South Africa)
+- 19 synchronized time zones in three sections:
+  - United States: Hawaii, Alaska, US Pacific, Arizona, US Mountain, US Central, US Eastern
+  - Canada: Yukon, Canada Pacific, Canada Mountain, Saskatchewan, Canada Central, Canada Eastern, Atlantic, Newfoundland
+  - International: UK, Philippines, New Zealand, South Africa
+- Offset table grouped by region, showing hours from a user-selected base clock (Hawaii by default, chosen via gear icon)
 - Manual time entry with automatic synchronization across all clocks
 - 12/24 hour format toggle
 - AM/PM quick toggle
 - Time adjustments in 1-hour or 15-minute increments (auto-snaps to 15-min intervals)
-- DST-aware (shows/hides Arizona clock, switches offset tables)
+- DST-aware (per-zone DST labels, shows/hides Arizona clock)
 - Real-time auto-update (pauses when manually editing)
 - Clickable version display with changelog modal
 

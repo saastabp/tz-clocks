@@ -6,7 +6,10 @@ Check it out [HERE!](https://clock.360balancedliving.com "See the clocks!").
 
 ## Features
 
-- **11 Time Zones**: Hawaii, Alaska, US Pacific, Arizona, US Mountain, US Central, US Eastern, United Kingdom, Philippines, New Zealand, and South Africa
+- **19 Time Zones**, grouped into three sections:
+  - **United States**: Hawaii, Alaska, US Pacific, Arizona, US Mountain, US Central, US Eastern
+  - **Canada**: Yukon, Canada Pacific, Canada Mountain, Saskatchewan, Canada Central, Canada Eastern, Atlantic, Newfoundland
+  - **International**: United Kingdom, Philippines, New Zealand, South Africa
 - **Manual Time Entry**: Click on any hour or minute field to type in a custom time - all other clocks automatically synchronize
 - **DST Awareness**: Clock labels dynamically reflect each zone's current DST state (e.g., PST/PDT, GMT/BST, NZST/NZDT)
 - **Time Format Toggle**: Switch between 12-hour and 24-hour time formats (preference saved across sessions)
@@ -14,7 +17,7 @@ Check it out [HERE!](https://clock.360balancedliving.com "See the clocks!").
 - **Time Adjustment**: Increment/decrement all clocks simultaneously by 1 hour or 15 minutes
 - **15-Minute Intervals**: All time adjustments automatically snap to 15-minute intervals (00, 15, 30, 45)
 - **Real-time Updates**: Clocks update automatically every second when in live mode (auto-update pauses when editing)
-- **Offset Tables**: Dynamic display of time zone offsets from Hawaii (base timezone)
+- **Offset Table**: Shows how many hours ahead or behind each zone is from your chosen base clock, grouped by region (United States, Canada, International), including Newfoundland's half-hour offset
 - **Responsive Design**: Works on desktop, tablet, and mobile devices
 
 ## Technology Stack
@@ -70,7 +73,7 @@ tz-clocks/
 - **Adjust Time**: Use +1/-1 Hour or +15/-15 Minutes buttons to adjust all clocks (automatically snaps to 15-minute intervals)
 - **AM/PM Toggle**: Click "AM/PM ⇄" to quickly switch between morning and afternoon
 - **Toggle Format**: Click "12/24 Hour Format" to switch between time formats
-- **View Offsets**: Check the offset table (Standard Time or Daylight Time) to see hour differences from Hawaii
+- **View Offsets**: Open a region in the offset table to see hour differences from your base clock (Hawaii by default; change it with the gear icon)
 
 ## How It Works
 
@@ -79,7 +82,7 @@ tz-clocks/
 The application uses JavaScript's `Intl.DateTimeFormat` API to handle time zone conversions accurately, accounting for:
 - Daylight Saving Time transitions
 - Different DST schedules in Northern vs Southern Hemisphere
-- Time zones that don't observe DST (e.g., Arizona, Hawaii)
+- Time zones that don't observe DST (e.g., Arizona, Hawaii, Saskatchewan, Yukon)
 
 ### DST Detection
 
@@ -89,7 +92,7 @@ Clock labels automatically update to reflect the correct abbreviation (e.g., PST
 
 ### Offset Table
 
-A single dynamic offset table shows hour differences from the selected base timezone, calculated using actual current offsets.
+The offset table shows hour differences from the selected base timezone, calculated using actual current offsets. It is split into collapsible United States, Canada, and International sections, with one section open at a time, and remembers which section you last opened. Offsets show one decimal place so half-hour zones like Newfoundland (UTC-3:30) display accurately.
 
 ## Browser Compatibility
 
